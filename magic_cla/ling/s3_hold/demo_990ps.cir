@@ -1,0 +1,79 @@
+Ling CLA with nine input and five output DFFs
+.include "../../../TSMC_180nm.txt"
+.temp 27
+.options reltol=1e-4 abstol=1e-12 vntol=1e-6
+.include "sim_cap.sp"
+XPEX a0 a1 a2 a3 b0 b1 b2 b3 cin src_clk s0 s1 s2 s3 cout vc 0 cla4_registered
+.options klu
+.include "../../../ling_spice/cells.sp"
+VCORE vc 0 1.8
+VREG vr 0 1.8
+VCLOCK vk 0 1.8
+VLOAD vl 0 1.8
+VSRC src_clk 0 PULSE(0 1.8 4.96e-10 30p 30p 4.65e-10 9.9e-10)
+Va0 a0 0 PWL(
++ 0 0
++ 9.9495e-09 0
++ 9.9795e-09 1.8
++ )
+Va1 a1 0 PWL(
++ 0 1.8
++ 1.39095e-08 1.8
++ 1.39395e-08 0
++ 1.68795e-08 0
++ 1.69095e-08 1.8
++ )
+Va2 a2 0 PWL(
++ 0 0
++ )
+Va3 a3 0 PWL(
++ 0 1.8
++ 9.9495e-09 1.8
++ 9.9795e-09 0
++ 1.98495e-08 0
++ 1.98795e-08 1.8
++ )
+Vb0 b0 0 PWL(
++ 0 1.8
++ 9.9495e-09 1.8
++ 9.9795e-09 0
++ 2.38095e-08 0
++ 2.38395e-08 1.8
++ 2.67795e-08 1.8
++ 2.68095e-08 0
++ )
+Vb1 b1 0 PWL(
++ 0 0
++ 9.9495e-09 0
++ 9.9795e-09 1.8
++ 1.98495e-08 1.8
++ 1.98795e-08 0
++ )
+Vb2 b2 0 PWL(
++ 0 1.8
++ )
+Vb3 b3 0 PWL(
++ 0 0
++ 9.9495e-09 0
++ 9.9795e-09 1.8
++ 1.98495e-08 1.8
++ 1.98795e-08 0
++ )
+Vcin cin 0 PWL(
++ 0 0
++ 4.0095e-09 0
++ 4.0395e-09 1.8
++ 6.9795e-09 1.8
++ 7.0095e-09 0
++ )
+.save v(a0) v(a1) v(a2) v(a3) v(b0) v(b1) v(b2) v(b3) v(cin) v(s0) v(s1) v(s2) v(s3) v(cout) v(xpex.clk) v(xpex.clkb) v(xpex.q_a0) v(xpex.q_a1) v(xpex.q_a2) v(xpex.q_a3) v(xpex.q_b0) v(xpex.q_b1) v(xpex.q_b2) v(xpex.q_b3) v(xpex.q_cin) v(xpex.d_s0) v(xpex.d_s1) v(xpex.d_s2) v(xpex.d_s3) v(xpex.d_cout) i(VCORE) i(VREG) i(VCLOCK) i(VLOAD) v(xpex.clk_capture) v(xpex.clkb_capture)
+.tran 8.0p 3.180375e-08 0 8.0p
+.control
+set num_threads=1
+set filetype=binary
+run
+set curplottitle="Navya Upadhyay | 2025112019 | Part I Q9 and Q10 | 990 ps"
+write waveforms.raw
+.endc
+.save v(xpex.clk_capture) v(xpex.clkb_capture)
+.end

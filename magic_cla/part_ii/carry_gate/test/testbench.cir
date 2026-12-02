@@ -1,0 +1,37 @@
+Extracted carry-gate truth table
+.include "../../../../TSMC_180nm.txt"
+.include "../sim_cap.sp"
+.temp 27
+.options klu reltol=1e-4
+VCORE vp 0 1.8
+V_d_cout_lower d_cout_lower 0 PWL(
++ 0 0.000
++ 1.1e-09 0.000
++ 1.13e-09 1.800
++ 3.1e-09 1.800
++ 3.13e-09 0.000
++ 6.1e-09 0.000
++ 6.13e-09 1.800
++ 8.1e-09 1.800
++ 8.13e-09 0.000
++ )
+V_simd_mode simd_mode 0 PWL(
++ 0 0.000
++ 2.1e-09 0.000
++ 2.13e-09 1.800
++ 4.1e-09 1.800
++ 4.13e-09 0.000
++ 5.1e-09 0.000
++ 5.13e-09 1.800
++ 7.1e-09 1.800
++ 7.13e-09 0.000
++ )
+XDUT d_cout_lower simd_mode upper_cin vp 0 carry_gate
+.save v(d_cout_lower) v(simd_mode) v(upper_cin)
+.tran 8p 9n 0 8p
+.control
+run
+set curplottitle="Navya Upadhyay | 2025112019 | Part II Q2 | Carry gate"
+write waveforms.raw
+.endc
+.end

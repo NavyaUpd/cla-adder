@@ -1,0 +1,10 @@
+*.raw
+*.vvp
+cla_registered.vcd
+directed_trace.csv
+/verilog/fpga/build/
+/.Xil/
+vivado*.log
+vivado*.jou
+__pycache__/
+/voltage_results/
